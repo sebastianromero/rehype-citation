@@ -1,6 +1,6 @@
 {
   "name": "rehype-citation",
-  "version": "2.3.1",
+  "version": "2.3.3",
   "description": "rehype plugin to add citation and bibliography from bibtex files",
   "source": "index.js",
   "files": [
@@ -40,7 +40,7 @@
   "scripts": {
     "----note----": "Run bootstrap after install to update and inline the citation-js dependencies",
     "bootstrap": "node bootstrap.js",
-    "build": "npm run build:node && npm run build:browser",
+    "build": "CITATION_BOOTSTRAP_BUILD=1 node bootstrap.js && npm run build:node && npm run build:browser",
     "build:browser": "microbundle index.js src/cite.js src/generator.js --output dist/browser --format modern --define isNode=false --alias ./html-transform-node.js=./html-transform-browser.js",
     "build:node": "tsc -b && microbundle index.js src/cite.js src/generator.js --target node --output dist/node --format modern --define isNode=true",
     "tsc": "tsc --watch",
@@ -49,6 +49,7 @@
     "vite": "vite",
     "vite:build": "vite build",
     "vite:preview": "vite preview",
+    "pretest": "node bootstrap.js",
     "test": "NODE_OPTIONS='--experimental-json-modules  --experimental-specifier-resolution=node' uvu test",
     "e2e": "cd demo && playwright test"
   },
@@ -80,10 +81,13 @@
     "@citation-js/plugin-csl": "^0.7.22",
     "citeproc": "^2.4.63",
     "cross-fetch": "^4.1.0",
+    "fetch-ponyfill": "^7.1.0",
     "hast-util-from-dom": "^5.0.1",
     "hast-util-from-parse5": "^8.0.3",
     "js-yaml": "^4.1.1",
+    "moo": "^0.5.3",
     "parse5": "^8.0.0",
+    "sync-fetch": "^0.4.5",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.1.0"
   },
@@ -102,7 +106,7 @@
     "glob": "^13.0.6",
     "husky": "^9.1.7",
     "lint-staged": "^16.3.3",
-    "microbundle": "^0.6.0",
+    "microbundle": "^0.15.1",
     "prettier": "^3.8.1",
     "rehype": "^13.0.2",
     "rehype-stringify": "^10.0.1",
