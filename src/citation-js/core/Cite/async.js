@@ -1,14 +1,14 @@
 function async(data, options, callback) {
   if (typeof options === 'function' && !callback) {
-    callback = options
-    options = undefined
+    callback = options;
+    options = undefined;
   }
-  const promise = new this().setAsync(data, options)
+  const promise = new this().setAsync(data, options);
   if (typeof callback === 'function') {
-    promise.then(callback)
-    return undefined
+    promise.then(callback);
+    return undefined;
   } else {
-    return promise
+    return promise;
   }
 }
-export default async
+export default async;

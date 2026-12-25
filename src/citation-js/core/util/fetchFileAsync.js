@@ -1,2 +1,2 @@
-import { fetchFileAsync } from './fetchFile.js'
-export default fetchFileAsync
+import { fetchFileAsync } from './fetchFile.js';
+export default fetchFileAsync;

@@ -1,26 +1,26 @@
 export function typeOf(thing) {
   switch (thing) {
     case undefined:
-      return 'Undefined'
+      return 'Undefined';
     case null:
-      return 'Null'
+      return 'Null';
     default:
-      return thing.constructor.name
+      return thing.constructor.name;
   }
 }
 export function dataTypeOf(thing) {
   switch (typeof thing) {
     case 'string':
-      return 'String'
+      return 'String';
     case 'object':
       if (Array.isArray(thing)) {
-        return 'Array'
+        return 'Array';
       } else if (typeOf(thing) === 'Object') {
-        return 'SimpleObject'
+        return 'SimpleObject';
       } else if (typeOf(thing) !== 'Null') {
-        return 'ComplexObject'
+        return 'ComplexObject';
       }
     default:
-      return 'Primitive'
+      return 'Primitive';
   }
 }

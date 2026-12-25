@@ -1,3 +1,3 @@
 export function parse(input) {
-  return input.value || input.textContent
+  return input.value || input.textContent;
 }

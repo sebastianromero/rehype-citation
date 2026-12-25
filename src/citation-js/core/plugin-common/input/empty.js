@@ -1,3 +1,3 @@
 export function parse() {
-  return []
+  return [];
 }

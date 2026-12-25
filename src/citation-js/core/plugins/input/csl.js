@@ -1,63 +1,13 @@
-function ownKeys(e, r) {
-  var t = Object.keys(e)
-  if (Object.getOwnPropertySymbols) {
-    var o = Object.getOwnPropertySymbols(e)
-    ;(r &&
-      (o = o.filter(function (r) {
-        return Object.getOwnPropertyDescriptor(e, r).enumerable
-      })),
-      t.push.apply(t, o))
-  }
-  return t
-}
-function _objectSpread(e) {
-  for (var r = 1; r < arguments.length; r++) {
-    var t = null != arguments[r] ? arguments[r] : {}
-    r % 2
-      ? ownKeys(Object(t), !0).forEach(function (r) {
-          _defineProperty(e, r, t[r])
-        })
-      : Object.getOwnPropertyDescriptors
-        ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t))
-        : ownKeys(Object(t)).forEach(function (r) {
-            Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r))
-          })
-  }
-  return e
-}
-function _defineProperty(obj, key, value) {
-  key = _toPropertyKey(key)
-  if (key in obj) {
-    Object.defineProperty(obj, key, {
-      value: value,
-      enumerable: true,
-      configurable: true,
-      writable: true,
-    })
-  } else {
-    obj[key] = value
-  }
-  return obj
-}
-function _toPropertyKey(t) {
-  var i = _toPrimitive(t, 'string')
-  return 'symbol' == typeof i ? i : i + ''
-}
-function _toPrimitive(t, r) {
-  if ('object' != typeof t || !t) return t
-  var e = t[Symbol.toPrimitive]
-  if (void 0 !== e) {
-    var i = e.call(t, r || 'default')
-    if ('object' != typeof i) return i
-    throw new TypeError('@@toPrimitive must return a primitive value.')
-  }
-  return ('string' === r ? String : Number)(t)
-}
-import { parse as parseName } from '@citation-js/name'
-const NAME = 1
-const NAME_LIST = 2
-const DATE = 3
-const TYPE = 4
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+import { parse as parseName } from '@citation-js/name';
+const NAME = 1;
+const NAME_LIST = 2;
+const DATE = 3;
+const TYPE = 4;
 const entryTypes = {
   article: true,
   'article-journal': true,
@@ -108,8 +58,8 @@ const entryTypes = {
   'book-chapter': 'chapter',
   'posted-content': 'manuscript',
   'proceedings-article': 'paper-conference',
-  dissertation: 'thesis',
-}
+  dissertation: 'thesis'
+};
 const fieldTypes = {
   author: NAME_LIST,
   chair: NAME_LIST,
@@ -214,138 +164,112 @@ const fieldTypes = {
   volume: ['string', 'number'],
   'volume-title': 'string',
   'volume-title-short': 'string',
-  'year-suffix': 'string',
-}
+  'year-suffix': 'string'
+};
 function correctName(name, bestGuessConversions) {
   if (typeof name === 'object' && name !== null && (name.literal || name.given || name.family)) {
     if (name.ORCID || name.orcid || name._ORCID) {
-      name = _objectSpread(
-        {
-          _orcid: name.ORCID || name.orcid || name._ORCID,
-        },
-        name
-      )
-      delete name.ORCID
-      delete name.orcid
-      delete name._ORCID
+      name = _objectSpread({
+        _orcid: name.ORCID || name.orcid || name._ORCID
+      }, name);
+      delete name.ORCID;
+      delete name.orcid;
+      delete name._ORCID;
     }
-    return name
+    return name;
   } else if (!bestGuessConversions) {
-    return undefined
+    return undefined;
   } else if (typeof name === 'string') {
-    return parseName(name)
+    return parseName(name);
   }
 }
 function correctNameList(nameList, bestGuessConversions) {
   if (nameList instanceof Array) {
-    const names = nameList.map((name) => correctName(name, bestGuessConversions)).filter(Boolean)
-    return names.length ? names : undefined
+    const names = nameList.map(name => correctName(name, bestGuessConversions)).filter(Boolean);
+    return names.length ? names : undefined;
   }
 }
 function correctDateParts(dateParts, bestGuessConversions) {
-  if (dateParts.every((part) => typeof part === 'number')) {
-    return dateParts
-  } else if (!bestGuessConversions || dateParts.some((part) => isNaN(parseInt(part)))) {
-    return undefined
+  if (dateParts.every(part => typeof part === 'number')) {
+    return dateParts;
+  } else if (!bestGuessConversions || dateParts.some(part => isNaN(parseInt(part)))) {
+    return undefined;
   } else {
-    return dateParts.map((part) => parseInt(part))
+    return dateParts.map(part => parseInt(part));
   }
 }
 function correctDate(date, bestGuessConversions) {
-  const dp = 'date-parts'
+  const dp = 'date-parts';
   if (typeof date !== 'object' || date === null) {
-    return undefined
-  } else if (date[dp] instanceof Array && date[dp].every((part) => part instanceof Array)) {
-    const range = date[dp]
-      .map((dateParts) => correctDateParts(dateParts, bestGuessConversions))
-      .filter(Boolean)
-    return range.length
-      ? _objectSpread(
-          _objectSpread({}, date),
-          {},
-          {
-            'date-parts': range,
-          }
-        )
-      : undefined
-  } else if (date instanceof Array && date.every((part) => part[dp] instanceof Array)) {
-    const range = date
-      .map((dateParts) => correctDateParts(dateParts[dp], bestGuessConversions))
-      .filter(Boolean)
-    return range.length
-      ? {
-          'date-parts': range,
-        }
-      : undefined
+    return undefined;
+  } else if (date[dp] instanceof Array && date[dp].every(part => part instanceof Array)) {
+    const range = date[dp].map(dateParts => correctDateParts(dateParts, bestGuessConversions)).filter(Boolean);
+    return range.length ? _objectSpread(_objectSpread({}, date), {}, {
+      'date-parts': range
+    }) : undefined;
+  } else if (date instanceof Array && date.every(part => part[dp] instanceof Array)) {
+    const range = date.map(dateParts => correctDateParts(dateParts[dp], bestGuessConversions)).filter(Boolean);
+    return range.length ? {
+      'date-parts': range
+    } : undefined;
   } else if (date[dp] instanceof Array) {
-    const dateParts = correctDateParts(date[dp], bestGuessConversions)
-    return (
-      dateParts && {
-        'date-parts': [dateParts],
-      }
-    )
+    const dateParts = correctDateParts(date[dp], bestGuessConversions);
+    return dateParts && {
+      'date-parts': [dateParts]
+    };
   } else if ('literal' in date || 'raw' in date) {
-    return date
+    return date;
   }
 }
 function correctType(type, bestGuessConversions) {
-  type = correctField('language', type, bestGuessConversions)
+  type = correctField('language', type, bestGuessConversions);
   if (entryTypes[type] === true) {
-    return type
+    return type;
   }
   if (bestGuessConversions) {
     if (type in entryTypes) {
-      return entryTypes[type]
+      return entryTypes[type];
     } else if (typeof type === 'string' && type.toLowerCase() !== type) {
-      return correctType(type.toLowerCase(), bestGuessConversions)
+      return correctType(type.toLowerCase(), bestGuessConversions);
     }
   }
-  return undefined
+  return undefined;
 }
 function correctField(fieldName, value, bestGuessConversions) {
-  const fieldType = [].concat(fieldTypes[fieldName])
+  const fieldType = [].concat(fieldTypes[fieldName]);
   switch (fieldTypes[fieldName]) {
     case NAME:
-      return correctName(value, bestGuessConversions)
+      return correctName(value, bestGuessConversions);
     case NAME_LIST:
-      return correctNameList(value, bestGuessConversions)
+      return correctNameList(value, bestGuessConversions);
     case DATE:
-      return correctDate(value, bestGuessConversions)
+      return correctDate(value, bestGuessConversions);
     case TYPE:
-      return correctType(value, bestGuessConversions)
+      return correctType(value, bestGuessConversions);
   }
   if (bestGuessConversions) {
-    if (
-      typeof value === 'string' &&
-      fieldType.includes('number') &&
-      !fieldType.includes('string') &&
-      !isNaN(+value)
-    ) {
-      return parseFloat(value)
-    } else if (
-      typeof value === 'number' &&
-      fieldType.includes('string') &&
-      !fieldType.includes('number')
-    ) {
-      return value.toString()
+    if (typeof value === 'string' && fieldType.includes('number') && !fieldType.includes('string') && !isNaN(+value)) {
+      return parseFloat(value);
+    } else if (typeof value === 'number' && fieldType.includes('string') && !fieldType.includes('number')) {
+      return value.toString();
     } else if (Array.isArray(value) && value.length) {
-      return correctField(fieldName, value[0], bestGuessConversions)
+      return correctField(fieldName, value[0], bestGuessConversions);
     }
   }
   if (fieldType.includes(typeof value)) {
-    return value
+    return value;
   }
 }
 function parseCsl(data, bestGuessConversions = true) {
   return data.map(function (entry) {
-    const clean = {}
+    const clean = {};
     for (const field in entry) {
-      const correction = correctField(field, entry[field], bestGuessConversions)
+      const correction = correctField(field, entry[field], bestGuessConversions);
       if (correction !== undefined) {
-        clean[field] = correction
+        clean[field] = correction;
       }
     }
-    return clean
-  })
+    return clean;
+  });
 }
-export { parseCsl as clean }
+export { parseCsl as clean };

@@ -1,8 +1,8 @@
 function fetchId(list, prefix) {
-  let id
+  let id;
   while (id === undefined || list.includes(id)) {
-    id = `${prefix}${Math.random().toString().slice(2)}`
+    id = `${prefix}${Math.random().toString().slice(2)}`;
   }
-  return id
+  return id;
 }
-export default fetchId
+export default fetchId;
