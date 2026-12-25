@@ -2,6 +2,8 @@
 
 # Rehype-Citation
 
+This is an independently maintained fork of [rehype-citation](https://github.com/timlrx/rehype-citation), originally created by Timothy Lin. It builds on Timothy's work and retains the original MIT license; fork-specific changes are maintained by Sebastian Romero.
+
 [![GitHub Repo stars](https://img.shields.io/github/stars/timlrx/rehype-citation?style=social)](https://GitHub.com/timlrx/rehype-citation/stargazers/)
 [![GitHub forks](https://img.shields.io/github/forks/timlrx/rehype-citation?style=social)](https://GitHub.com/timlrx/rehype-citation/network/)
 [![Twitter URL](https://img.shields.io/twitter/url?style=social&url=https%3A%2F%2Ftwitter.com%2Ftimlrxx)](https://twitter.com/timlrxx)
@@ -31,18 +33,18 @@ This package is [ESM only](https://gist.github.com/sindresorhus/a39789f98801d908
 Node 12+ is needed to use it and it must be `import`ed instead of `require`d.
 
 ```js
-npm install rehype-citation
+npm install @sebastianromero/rehype-citation
 ```
 
 ## Usage
 
-If you are using the plugin in a node environment, import from `rehype-citation/node`. For browser environments, import from `rehype-citation/browser`.
+If you are using the plugin in a node environment, import from `@sebastianromero/rehype-citation/node`. For browser environments, import from `@sebastianromero/rehype-citation/browser`.
 
 The following files are exported:
 
 `generator`, generator function. Can be used to generate a rehype citation plugin. Takes in a citation-js `Cite` class.
 `cite`, a citation-js `Cite` instance. Add your own CSL / locales before passing in to the plugin generator .
-`rehype-citation`, re-exports the above 2 packages with a pre-configured `rehype-citation` plugin ready to use. Importing from `rehype-citation` directs to this file.
+`@sebastianromero/rehype-citation`, re-exports the above 2 packages with a pre-configured `rehype-citation` plugin ready to use. Importing from `@sebastianromero/rehype-citation` directs to this file.
 
 Use this package [as a rehype plugin](https://github.com/rehypejs/rehype/blob/master/doc/plugins.md#using-plugins).
 
@@ -50,7 +52,7 @@ Some examples of how you might do that:
 
 ```js
 import rehype from 'rehype'
-import rehypeCitation from 'rehype-citation'
+import rehypeCitation from '@sebastianromero/rehype-citation'
 
 rehype().use(rehypeCitation).process(/* some html */)
 ```
@@ -82,8 +84,8 @@ The default plugin comes configured with the `en-US` locale and the following CS
 Use the generator function to customize your own remark-citation plugin and add your own [CSL styles](https://github.com/citation-style-language/styles) or [locales](https://github.com/citation-style-language/locales).
 
 ```js
-import Cite from 'rehype-citation/cite'
-import rehypeCitationGenerator from 'rehype-citation/generator'
+import Cite from '@sebastianromero/rehype-citation/cite'
+import rehypeCitationGenerator from '@sebastianromero/rehype-citation/generator'
 import myStyle from '../style'
 import myLocale from '../locale'
 

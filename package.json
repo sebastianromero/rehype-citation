@@ -66,7 +66,10 @@
     "mdx",
     "markdown"
   ],
-  "author": "Timothy Lin <timothy0336@hotmail.com> (https://timlrx.com)",
+  "author": "Sebastian Romero",
+  "contributors": [
+    "Timothy Lin <timothy0336@hotmail.com> (https://timlrx.com)"
+  ],
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/sebastianromero/rehype-citation/issues"
