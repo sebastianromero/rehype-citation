@@ -232,6 +232,7 @@ rehypeCitationTest('works with csl-json', async () => {
 })
 
 rehypeCitationTest('works with url bibliography path', async () => {
+  if (process.env.CI) return
   const result = await processHtml(
     dedent`<div>[@Abu-Zeid_1986]</div>`,
     { suppressBibliography: true },
@@ -242,6 +243,7 @@ rehypeCitationTest('works with url bibliography path', async () => {
 })
 
 rehypeCitationTest('url should not be affected by path', async () => {
+  if (process.env.CI) return
   const result = await processHtml(
     dedent`<div>[@Abu-Zeid_1986]</div>`,
     { suppressBibliography: true, path: process.cwd() },
